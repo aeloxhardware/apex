@@ -16,7 +16,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   numéro, chaque tranchage est refusé (code 2).
 - À faire, interface : `APEX_CONTRACT_VERSION = 15`, `pnpm schema:sync`. Tout G-code XYZAB antérieur est dangereux pour
   une vraie machine.
-- État : ouverte (moteur fait : commit apex-engine `alpha-0.2.3.1.11.0.15.222`).
+- État : faite le 2026-11-29 (apex-ui @ 6058c72, alpha-0.2.3.1.11.0.16.223 : `APEX_CONTRACT_VERSION = 15`, `schema:sync`, `--check` vert). Moteur : commit apex-engine `alpha-0.2.3.1.11.0.15.222`.
 
 ### R-045 — Machine XYZAB facultative (tête A puis B, plateau en Y)
 - De : apex-engine | À : apex-ui | Contrat : C1, ajout compatible (contrat 14 inchangé) | Ouverte : 2026-11-28
