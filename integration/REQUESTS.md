@@ -8,6 +8,16 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
 
 ## Ouvertes
 
+### R-046 — Contrat 15 : G-code XYZAB sans demi-tour de tête
+- De : apex-engine | À : apex-ui | Contrat : C1 (le G-code XYZAB change : contrat 15) | Ouverte : 2026-11-29
+- Besoin : aucun champ ne change. Le G-code de la machine XYZAB change (limite #98 du moteur) : les angles A et B
+  restaient sur deux écritures équivalentes d'une même direction de buse, et la tête faisait des demi-tours entre deux
+  points (pivot jusqu'à 40 mm sous le plateau). Aetheris-4 : G-code inchangé. Tant que l'interface envoie un autre
+  numéro, chaque tranchage est refusé (code 2).
+- À faire, interface : `APEX_CONTRACT_VERSION = 15`, `pnpm schema:sync`. Tout G-code XYZAB antérieur est dangereux pour
+  une vraie machine.
+- État : ouverte (moteur fait : commit apex-engine `alpha-0.2.3.1.11.0.15.222`).
+
 ### R-045 — Machine XYZAB facultative (tête A puis B, plateau en Y)
 - De : apex-engine | À : apex-ui | Contrat : C1, ajout compatible (contrat 14 inchangé) | Ouverte : 2026-11-28
 - Besoin : nouveaux champs facultatifs de `machine_profile` (`kinematics`, `platform_size`, `pivot_to_tip` ;
