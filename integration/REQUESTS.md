@@ -30,7 +30,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   `kinematics`, `profile`) et la machine par défaut : le menu des machines en vient. Nouveaux champs facultatifs :
   `machine_profile.toolhead_envelope`, `support_check.tool_axis_check`, `runtime.gcode_workers` ; défaut
   `field_solver.planar.lean_deg` = 30 (coupé par le moteur sur l'Aetheris-4).
-- État : ouverte (moteur fait : commit apex-engine `alpha-0.2.3.1.10.0.0.221` et `alpha-0.2.3.1.11.0.0.221`).
+- État : ouverte (moteur fait : commit apex-engine `alpha-0.2.3.1.10.0.0.221` et `alpha-0.2.3.1.11.0.0.221`). Interface, 2026-12-01 (apex-ui @ f37ed47, `alpha-0.2.3.1.12.0.0.224`) : schéma synchronisé, l'Aetheris-4 du profil devient la machine XYZAB (pas de menu : décision de l'utilisateur), aperçu du G-code XYZAB. Reste : plateau carré dans la vue, modèle 3D de la tête.
 
 ### R-033 — Contrat 4 : contours ramenés sur la surface d'origine par défaut
 - De : apex-engine | À : apex-ui | Contrat : C1 (le défaut change le G-code : contrat 4) | Ouverte : 2026-11-17
