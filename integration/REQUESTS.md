@@ -41,7 +41,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   +7 à +9 %. Détail : `apex-engine/tetranet/docs/RAPPORT.md`, `apex-engine/CONTRACT_CHANGES.md` (contrat 4).
 - Ce que l'interface doit faire : `APEX_CONTRACT_VERSION = 4`, recopier `config/params.schema.json`, et, si le panneau
   des réglages montre `skin_projection`, afficher le nouveau défaut. L'ancien G-code : `"skin_projection": null`.
-- État : ouverte (moteur fait : apex-engine @ 5af78794)
+- État : faite le 2026-12-01 (moteur : apex-engine @ 5af78794 ; interface : apex-ui @ 6058c72 puis f37ed47). `APEX_CONTRACT_VERSION = 15` (≥ 4, contrat 4 absorbé par les contrats 5 à 15 : plus aucun tranchage refusé en code 2) ; `src/generated/params.schema.json` resynchronisé, il porte `skin_projection` (`SkinProjectionParams`, défaut ACTIF : `in_layer` true, `chord_tolerance` 0,02, `max_rounds` 3, `max_shift` 1,5, `crease_angle_deg` 8) ; `pnpm schema:verify` vert (« schéma et contrat 15 cohérents »). Le panneau Paramètres › Algorithme (avancé) est généré depuis ce schéma : il affiche donc le nouveau défaut sans code propre à ce réglage. Reste à l'utilisateur : régler `skin_projection` sur `null` pour retrouver l'ancien G-code.
 
 ### R-032 — Resynchroniser le schéma du moteur et lancer le moteur sans variable d'environnement
 - De : apex-engine | À : apex-ui | Contrat : C1 (ajout compatible) | Ouverte : 2026-11-07
