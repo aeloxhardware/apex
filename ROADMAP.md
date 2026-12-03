@@ -5,6 +5,21 @@ dépôts sont dans [`integration/REQUESTS.md`](integration/REQUESTS.md) ; les r�
 [`integration/RULES.md`](integration/RULES.md). Une entrée dit ce qui est prévu, qui s'en charge et
 où elle en est ; elle n'est retirée qu'une fois faite des deux côtés.
 
+## Idées de fonctions (non planifiées)
+
+Idées notées, sans demande ouverte ni conception : rien n'est commencé, rien n'est décidé sur le périmètre, le moteur
+ou l'interface qui s'en chargerait, ni sur la place dans les plans de l'installateur. Une idée devient une entrée de
+cette feuille de route (avec qui, quand, où elle en est) quand l'utilisateur la décide. Notées le 2026-12-03 sur demande
+de l'utilisateur.
+
+- **Blob printing.** Seule mention existante : le plan Pro de l'installateur de l'interface
+  (`slicer-ux/installer/CLAUDE_INSTALLER.md`) l'annonce ; le moteur ne l'implémente pas.
+- **Arc overhang.** Aucune mention existante.
+- **Beam Interlocking, avec plusieurs options de motif.** Aucune mention existante ; les motifs proposés restent à définir.
+
+Idée déjà réservée ailleurs : la sélection manuelle des parties (`apex-engine/docs/IDEE_RESERVEE_SELECTION_MANUELLE.md`),
+à ne pas commencer avant que l'algorithme automatique soit au point.
+
 ## Messages d'erreur de l'utilisateur
 
 ### Erreur de tétraédralisation : surface du modèle incohérente
