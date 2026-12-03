@@ -201,26 +201,6 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   chaleur seule, puis deux « mineur » pour cette session : en-tête chiffré + tête de l'interface, puis progression réelle)
   pour ne pas laisser `VERSION` en retard ; **à corriger si le retrait FEM/Bird n'est pas un niveau majeur**.
 
-### R-022 — Séparer « Import » et « Tétraédralisation » dans les étapes
-- De : utilisateur (via apex-ui) | À : apex-engine | Contrat : C3 | Ouverte : 2026-10-28
-- Besoin (décision de l'utilisateur) : la fenêtre de tranchage affiche deux lignes à la place de « Lecture et maillage
-  volumique du modèle » : **« Import »** puis **« Tétraédralisation du maillage triangulé »**, chacune avec sa propre
-  barre. Le moteur doit donc publier deux étapes au lieu d'une.
-- Constat (`apex-engine@83bf565c`) : `PIPELINE_STEPS` (`main.py:395`) a une seule étape `ingest` (« Lecture et maillage
-  volumique du modele ») ; l'étape 1 émet déjà des jalons (lecture, réparation, maillage volumique, R-017), qui se
-  rangent naturellement dans les deux nouvelles étapes. L'interface lit la liste de `main.py steps` : rien à changer
-  chez elle pour une étape de plus (ajout compatible, le numéro de contrat peut rester 2 si tu le juges ainsi).
-- Proposition (le moteur choisit) : identifiants `import` (lecture, réparation de la surface) et `tetrahedralization`
-  (TetGen ou TetraNet) ; `ingest` disparaît de la liste. Les libellés affichés sont ceux de l'interface
-  (`src/utils/sliceStepLabels.ts`, déjà prêts pour ces deux identifiants, avec les accents que le journal du moteur
-  n'a pas) ; garde l'ancien identifiant dans `CONTRACT_CHANGES.md`.
-- Côté interface : en attendant, l'étape unique `ingest` s'affiche « Import et tétraédralisation du maillage triangulé ».
-- État : **faite côté moteur** (apex-engine@62b4698b, 2026-10-28) : `main.py steps` liste `import` (« Import du modele ») puis
-  `tetrahedralization` (« Tetraedralisation du maillage triangule ») au lieu de `ingest`, chacune de 0 à 1 ; l'étape 1 bascule
-  de l'une à l'autre quand la surface est lue, nettoyée et réparée (TetraNet : après la lecture). L'ancien slug `ingest` a disparu
-  des lignes de progression ; entrée dans `CONTRACT_CHANGES.md`, numéro de contrat inchangé (2). À fermer quand l'interface
-  l'a vérifié dans un tranchage réel.
-
 ### R-023 — Expliquer chaque paramètre exposé à l'utilisateur
 - De : utilisateur (via apex-ui) | À : apex-engine | Contrat : C1 | Ouverte : 2026-10-28
 - Besoin (règle de l'utilisateur, 2026-10-28) : chaque paramètre que l'interface montre dans son panneau « Réglages Apex »
@@ -245,40 +225,6 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
      `scripts/gen_params.py` dans `params.schema.json` à partir des commentaires du code, pour que l'explication
      voyage avec le schéma (alors l'interface cesse de les recopier).
 - État : ouverte.
-
-### R-026 — Étapes de progression propres à chaque algorithme (Element Aeolis : 6 étapes, pas 11)
-- De : apex-engine | À : apex-ui | Contrat : C3 | Ouverte : 2026-10-30
-- Besoin (utilisateur, 2026-10-30, capture de la fenêtre « Découpe des modèles en cours ») : la fenêtre affiche toujours les
-  11 étapes du pipeline principal (Element Ardor : « Tétraédralisation du maillage triangulé », « Détection des surplombs »,
-  « Segmentation en régions », « Calcul du champ de couches », « Extraction des couches courbes »…, « Ajustement des
-  collisions »). **Aucune ne décrit ce que fait Element Aeolis** (pas de tétraèdres, de surplombs, de champ ni d'ajustement).
-  La fenêtre doit afficher les étapes de l'algorithme choisi, lues dans le moteur.
-- Constat (apex-engine@b8aee165) : `python main.py steps --algorithm element-aeolis` publie 6 étapes (la réponse porte
-  `algorithm` ; sans option : `element-ardor`, liste inchangée) :
-
-  | identifiant | libellé affiché (à ajouter dans `src/utils/sliceStepLabels.ts`) | ce que fait l'étape |
-  |---|---|---|
-  | `import` | Import (existe) | lecture du STL, pose sur le plateau |
-  | `heightfield` | Modèle de surface en hauteur | dessous et dessus rastérisés, empreinte, contrôle « surface en hauteur » |
-  | `layer_surfaces` | Surfaces des couches | épaisseurs entre plancher et plafond, inter-couches, ordre de dépôt |
-  | `toolpath2d` | Parois et remplissage (existe) | parois et zigzag de chaque couche |
-  | `collision` | Simulation de collision (existe) | tête réelle contre la matière déjà déposée |
-  | `export` | Écriture du G-code (existe) | écriture du fichier |
-
-  Remplacements par rapport à la capture : « Tétraédralisation », « Détection des surplombs », « Segmentation »,
-  « Calcul du champ », « Extraction des couches courbes », « Ordonnancement », « Trajectoire machine » et « Ajustement des
-  collisions » disparaissent (Aeolis n'a pas d'équivalent) ; « Modèle de surface en hauteur » et « Surfaces des couches »
-  apparaissent. Les identifiants `layers` et `collision` d'Ardor ne sont PAS repris tels quels pour les surfaces (d'où
-  `layer_surfaces`).
-- Progression : chaque étape d'Aeolis s'ouvre à 0, finit à 1, et émet des fractions croissantes mesurées sur le travail fait
-  (triangles rastérisés, couches remplies, points testés, points écrits), jamais un saut de 0 à 1 après une longue attente
-  ni une minuterie. **Limite restante, côté Ardor** : « Tétraédralisation » (TetGen, ~10 s sur un modèle dense) est
-  indivisible côté moteur ; sa barre ne peut avancer que par jalons.
-- À faire : interface — (1) appeler `steps --algorithm <algorithme>` au lieu de `steps` quand le mode de tranchage est
-  choisi ; (2) ajouter les deux libellés ci-dessus ; (3) ne pas afficher une étape que l'algorithme ne publie pas.
-  Moteur — `main.py slice` appelle Aeolis (champ `algorithm`, refus code 3 `not_a_heightfield`) : **fait** (R-024,
-  apex-engine@712ca806).
-- État : ouverte (moteur : étapes publiées et progression réelle faites ; interface : à faire).
 
 ### R-024 — Second algorithme : tranchage non planaire « surface en hauteur » ; hauteurs de couche du profil
 - De : apex-engine | À : apex-ui | Contrat : C1, C2 | Ouverte : 2026-10-29
@@ -343,6 +289,59 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
 - État : ouverte (moteur fait ; interface : signature, lecture du bloc avant le classement, affichage de la version)
 
 ## Fermées
+
+### R-026 — Étapes de progression propres à chaque algorithme (Element Aeolis : 6 étapes, pas 11)
+- De : apex-engine | À : apex-ui | Contrat : C3 | Ouverte : 2026-10-30
+- Besoin (utilisateur, 2026-10-30, capture de la fenêtre « Découpe des modèles en cours ») : la fenêtre affiche toujours les
+  11 étapes du pipeline principal (Element Ardor : « Tétraédralisation du maillage triangulé », « Détection des surplombs »,
+  « Segmentation en régions », « Calcul du champ de couches », « Extraction des couches courbes »…, « Ajustement des
+  collisions »). **Aucune ne décrit ce que fait Element Aeolis** (pas de tétraèdres, de surplombs, de champ ni d'ajustement).
+  La fenêtre doit afficher les étapes de l'algorithme choisi, lues dans le moteur.
+- Constat (apex-engine@b8aee165) : `python main.py steps --algorithm element-aeolis` publie 6 étapes (la réponse porte
+  `algorithm` ; sans option : `element-ardor`, liste inchangée) :
+
+  | identifiant | libellé affiché (à ajouter dans `src/utils/sliceStepLabels.ts`) | ce que fait l'étape |
+  |---|---|---|
+  | `import` | Import (existe) | lecture du STL, pose sur le plateau |
+  | `heightfield` | Modèle de surface en hauteur | dessous et dessus rastérisés, empreinte, contrôle « surface en hauteur » |
+  | `layer_surfaces` | Surfaces des couches | épaisseurs entre plancher et plafond, inter-couches, ordre de dépôt |
+  | `toolpath2d` | Parois et remplissage (existe) | parois et zigzag de chaque couche |
+  | `collision` | Simulation de collision (existe) | tête réelle contre la matière déjà déposée |
+  | `export` | Écriture du G-code (existe) | écriture du fichier |
+
+  Remplacements par rapport à la capture : « Tétraédralisation », « Détection des surplombs », « Segmentation »,
+  « Calcul du champ », « Extraction des couches courbes », « Ordonnancement », « Trajectoire machine » et « Ajustement des
+  collisions » disparaissent (Aeolis n'a pas d'équivalent) ; « Modèle de surface en hauteur » et « Surfaces des couches »
+  apparaissent. Les identifiants `layers` et `collision` d'Ardor ne sont PAS repris tels quels pour les surfaces (d'où
+  `layer_surfaces`).
+- Progression : chaque étape d'Aeolis s'ouvre à 0, finit à 1, et émet des fractions croissantes mesurées sur le travail fait
+  (triangles rastérisés, couches remplies, points testés, points écrits), jamais un saut de 0 à 1 après une longue attente
+  ni une minuterie. **Limite restante, côté Ardor** : « Tétraédralisation » (TetGen, ~10 s sur un modèle dense) est
+  indivisible côté moteur ; sa barre ne peut avancer que par jalons.
+- À faire : interface — (1) appeler `steps --algorithm <algorithme>` au lieu de `steps` quand le mode de tranchage est
+  choisi ; (2) ajouter les deux libellés ci-dessus ; (3) ne pas afficher une étape que l'algorithme ne publie pas.
+  Moteur — `main.py slice` appelle Aeolis (champ `algorithm`, refus code 3 `not_a_heightfield`) : **fait** (R-024,
+  apex-engine@712ca806).
+- État : fermée le 2026-12-03 sur décision de l'utilisateur (« déjà complétée »). Moteur : étapes publiées et progression réelle faites.
+
+### R-022 — Séparer « Import » et « Tétraédralisation » dans les étapes
+- De : utilisateur (via apex-ui) | À : apex-engine | Contrat : C3 | Ouverte : 2026-10-28
+- Besoin (décision de l'utilisateur) : la fenêtre de tranchage affiche deux lignes à la place de « Lecture et maillage
+  volumique du modèle » : **« Import »** puis **« Tétraédralisation du maillage triangulé »**, chacune avec sa propre
+  barre. Le moteur doit donc publier deux étapes au lieu d'une.
+- Constat (`apex-engine@83bf565c`) : `PIPELINE_STEPS` (`main.py:395`) a une seule étape `ingest` (« Lecture et maillage
+  volumique du modele ») ; l'étape 1 émet déjà des jalons (lecture, réparation, maillage volumique, R-017), qui se
+  rangent naturellement dans les deux nouvelles étapes. L'interface lit la liste de `main.py steps` : rien à changer
+  chez elle pour une étape de plus (ajout compatible, le numéro de contrat peut rester 2 si tu le juges ainsi).
+- Proposition (le moteur choisit) : identifiants `import` (lecture, réparation de la surface) et `tetrahedralization`
+  (TetGen ou TetraNet) ; `ingest` disparaît de la liste. Les libellés affichés sont ceux de l'interface
+  (`src/utils/sliceStepLabels.ts`, déjà prêts pour ces deux identifiants, avec les accents que le journal du moteur
+  n'a pas) ; garde l'ancien identifiant dans `CONTRACT_CHANGES.md`.
+- Côté interface : en attendant, l'étape unique `ingest` s'affiche « Import et tétraédralisation du maillage triangulé ».
+- État : faite côté moteur (apex-engine@62b4698b, 2026-10-28) : `main.py steps` liste `import` (« Import du modele ») puis
+  `tetrahedralization` (« Tetraedralisation du maillage triangule ») au lieu de `ingest`, chacune de 0 à 1 ; l'étape 1 bascule
+  de l'une à l'autre quand la surface est lue, nettoyée et réparée (TetraNet : après la lecture). L'ancien slug `ingest` a disparu
+  des lignes de progression ; entrée dans `CONTRACT_CHANGES.md`, numéro de contrat inchangé (2). Fermée le 2026-12-03 sur décision de l'utilisateur (« déjà complétée »).
 
 ### R-044 — Contrat 14 : calage des couches universel (Element Ardor)
 - De : apex-engine | À : apex-ui | Contrat : C1 (le G-code par défaut change : contrat 14) | Ouverte : 2026-11-27
