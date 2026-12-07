@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.3.1.14.14.4.367` — 2026-12-07 — apex-ui — Builds : relance d'Apex, aucun code modifié ; numéro repris du plus élevé (`package.json` `…366`, `apex/VERSION` `…363`).
 - `alpha-0.2.3.1.14.14.4.363` — 2026-12-07 — apex-ui — Builds : relance d'Apex, aucun code modifié ; numéro repris du plus élevé (`package.json` `…362`, `apex/VERSION` `…357`).
 - `alpha-0.2.3.1.14.14.4.357` — 2026-12-07 — apex-ui — Builds : relance d'Apex, aucun code modifié ; reprise du numéro le plus élevé (`package.json` était à `…14.14.4.356`, `apex/VERSION` à `…14.11.0.332`).
 - `alpha-0.2.3.1.14.11.0.332` — 2026-12-03 — apex-ui — Builds : relance d'Apex, et **réparation d'un recul** : `alpha-0.2.3.1.14.10.4.331` avait été écrit par-dessus `alpha-0.2.3.1.14.11.0.329` ; reprise du plus élevé (RULES §9.1). Aucun code modifié. Demande : « encore ». **Niveau monté : Builds seul** ; **pas plus haut** : rien de corrigé dans le logiciel ni d'ajouté.
