@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.3.1.14.15.0.371` — 2026-12-07 — Builds : relance d'Apex à la demande (« encore »), aucun changement de code.
 - `alpha-0.2.3.1.14.15.0.370` — 2026-12-07 — apex-ui — Builds : relance d'Apex, aucun code modifié.
 - `alpha-0.2.3.1.14.15.0.369` — 2026-12-07 — apex-ui — Builds : relance d'Apex, aucun code modifié.
 - `alpha-0.2.3.1.14.15.0.368` — 2026-12-07 — apex-ui — Add-ins : splash, nappe grave retirée (tonnerre seul) et sphère alignée en haut à droite.
