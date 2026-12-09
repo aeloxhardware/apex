@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.3.1.14.18.0.377` — 2026-12-09 — interface : relance d'Apex (Builds). Rattrape `…14.18.0.376` (interface au contrat 20 du moteur, Add-ins).
 - `alpha-0.2.3.1.14.16.0.375` — 2026-12-09 — Builds : relance d'Apex (« encore »), aucun changement de code.
 - `alpha-0.2.3.1.14.16.0.374` — 2026-12-08 — Builds : relance d'Apex (« encore »), aucun changement de code.
 - `alpha-0.2.3.1.14.16.0.373` — 2026-12-08 — Builds : relance d'Apex (« encore »), rattrape Add-ins 16 (372) absent de apex/VERSION, aucun changement de code ici.
