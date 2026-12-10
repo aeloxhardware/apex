@@ -8,6 +8,24 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
 
 ## Ouvertes
 
+### R-047 — Fusionner la branche `mac-build` : moteur compilé et testé sous macOS
+- De : apex-ui (session à carte blanche de l'utilisateur, 2026-12-10) | À : apex-engine | Contrat : aucun (construction et CI) | Ouverte : 2026-12-10
+- Besoin : l'app macOS de test (apex-ui, `.github/workflows/mac.yml`, ADR 0008 de l'interface) embarque le moteur de la
+  branche `mac-build` d'apex-engine, partie de `c9fc8e5e` (380) : `scripts/build_cpp.py` hors Windows (clang ou g++, module
+  `.so`, dossier `cpp/build_<plateforme>` car `cpp/build/` est suivi par git avec un cache CMake de Windows, que CMake refuse
+  ailleurs), `.gitignore`, job CI `macos` (Mac ARM, informatif). Chemin Windows inchangé.
+- À faire, moteur : fusionner `mac-build` dans `main` ; l'interface passera ensuite `engine_ref` à `main`. Dette relevée au
+  passage : `cpp/build/` (28 fichiers de construction) et `cpp/lib/apex_core.cp314-win_amd64.pyd` sont suivis par git.
+- Constat sur macOS ARM (job `macos`, 2026-12-10) : 818 tests passent, 4 échouent :
+  `test_kdtree_query_nn_matches_scipy_bit_exact` et `test_wrapped_kdtree_dispatches_and_agrees` (distances différentes de
+  scipy au dernier bit), `test_past_material_index_matches_python_fast_checker` (0.4268593436309568 contre
+  0.42685934363095673, 1 ulp), `test_overhang_map_native_matches_python[sphere]` (MeshIngestError : maillage tétraédrique
+  inexploitable, somme des valences² = 1,08e5). Hypothèse essayée puis annulée : compiler `apex_tetgen_worker` avec
+  `-ffp-contract=off` (la sphère échoue toujours, et `test_native_tetgen_worker_matches_binding`, qui passait, échoue).
+  Pistes non vérifiées : contraction en FMA (défaut de clang sur ARM) dans scipy et numpy, côté référence ; la sphère est à
+  reproduire. Conséquence possible pour le testeur : refus d'importer certains modèles lisses sous macOS.
+- État : ouverte.
+
 ### R-046 — Contrat 15 : G-code XYZAB sans demi-tour de tête
 - De : apex-engine | À : apex-ui | Contrat : C1 (le G-code XYZAB change : contrat 15) | Ouverte : 2026-11-29
 - Besoin : aucun champ ne change. Le G-code de la machine XYZAB change (limite #98 du moteur) : les angles A et B
