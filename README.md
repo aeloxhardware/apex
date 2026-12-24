@@ -1,6 +1,9 @@
 # Apex
 If the UI is the control panel and the algorithm is the reactor, this is the rocket meant to lead to the *Apex* of the sky.
 
+## Why apex-engine has recently became private?
+Due to recent findings of licensing errors that could allow other companies to copy and close-source our valuable non-planar slicing algorithms, we have temporarily made the repository private. The apex-engine repo will be restored in 6 to 10 weeks with three separate repos corresponding to each of our algorithms under different licenses. At the same time, you will be able to enjoy the public release of Apex Alpha.
+
 ## What is in this repository
 
 Apex is assembled here from two repositories, copied at pinned commits (see
