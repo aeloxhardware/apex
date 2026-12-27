@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.2.0.1.1.479` — 2026-12-27 — apex-engine @ 6b652832 (commit local, non poussé) — Lissage des arches et des parois raides rétabli, d'un seul tenant (limite #109, contrat 26). Ligne reportée d'après le message de commit du moteur. **Niveau monté : Correctif** (Builds 478 → 479), d'après ce commit.
 - `alpha-0.2.4.2.0.1.0.478` — 2026-12-27 — apex-engine @ e39635c0 (commit local, non poussé) — Builds : demande « Commit » ; R-048 était déjà commitée, aucun code modifié. **Niveau monté : Builds seul** (477 → 478). **Pas plus haut** : rien de corrigé ni d'ajouté.
 - `alpha-0.2.4.2.0.1.0.477` — 2026-12-27 — apex-engine @ 084f3266 (commit local, non poussé) — R-048, côté moteur : les régions du tranchage sont écrites dans `<nom>.regions.json` à côté du G-code (`regions_file` dans le résultat) ; contrat inchangé. Demande : « Compléter R048 ». **Niveau monté : Add-ins** (Builds 476 → 477), une donnée de plus dans le résultat, sans fonction visible avant l'interface. **Pas plus haut** : la fonction notable (afficher et renommer les régions) reste à faire côté interface.
 - `alpha-0.2.4.2.0.0.1.476` — 2026-12-27 — apex-ui (non commité) — Demande R-048 au moteur (transmettre les régions à l'interface). Numéro repris de l'interface, plus élevé ; détail dans son RELEASES.md.
