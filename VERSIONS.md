@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.2.1.9.1.498` — 2026-12-28 — apex-ui (non commité) — Builds : numérotation des libellés proposés, aucun code modifié. **Niveau monté : Builds seul**. **Pas plus haut** : rien de corrigé ni d’ajouté.
 - `alpha-0.2.4.2.1.9.1.497` — 2026-12-28 — apex-ui (non commité) — Builds : proposition de nouveaux libellés des étapes du tranchage, aucun code modifié. **Niveau monté : Builds seul**. **Pas plus haut** : rien de corrigé ni d’ajouté.
 - `alpha-0.2.4.2.1.9.1.496` — 2026-12-28 — apex-ui (non commité) — Curseur « orbite » : dix prototypes à essayer (`research/curseur-orbite/index.html`), rien d’intégré à l’application. Demande : « concevoir 10 prototypes très différents de ce curseur pour que je choisisse mon préféré ». **Niveau monté : Builds seul** (maquettes hors de l’application). **Pas plus haut** : aucun code d’Apex ajouté ni corrigé.
 - `alpha-0.2.4.2.1.9.1.495` — 2026-12-28 — apex-ui (non commité) — Builds : question sur le sens de l’étape « Modèle de surface en hauteur », aucun code modifié. **Niveau monté : Builds seul**. **Pas plus haut** : rien de corrigé ni d’ajouté.
