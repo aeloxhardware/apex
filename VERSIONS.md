@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.2.0.1.1.481` — 2026-12-28 — apex-engine @ 9e8d674e (commit local, non poussé) — Builds : diagnostic des couches et du lissage d'un coude carré (cause : transition entre couches planes et champ de la chaleur). Demande : « Les couches du coude prennent un chemin bizarre, checker ça ». **Niveau monté : Builds seul** (480 → 481). **Pas plus haut** : diagnostic, aucun code modifié.
 - `alpha-0.2.4.2.0.1.1.480` — 2026-12-27 — apex-engine @ be69e3d9 (commit local, non poussé) — Builds : tranchage d'un coude carré pour contrôle visuel et rendu du dernier test 3D. Demande : « Trancher un coude carré » et « une photo du dernier tranchage ». **Niveau monté : Builds seul** (479 → 480). **Pas plus haut** : aucun code modifié.
 - `alpha-0.2.4.2.0.1.1.479` — 2026-12-27 — apex-engine @ 6b652832 (commit local, non poussé) — Lissage des arches et des parois raides rétabli, d'un seul tenant (limite #109, contrat 26). Ligne reportée d'après le message de commit du moteur. **Niveau monté : Correctif** (Builds 478 → 479), d'après ce commit.
 - `alpha-0.2.4.2.0.1.0.478` — 2026-12-27 — apex-engine @ e39635c0 (commit local, non poussé) — Builds : demande « Commit » ; R-048 était déjà commitée, aucun code modifié. **Niveau monté : Builds seul** (477 → 478). **Pas plus haut** : rien de corrigé ni d'ajouté.
