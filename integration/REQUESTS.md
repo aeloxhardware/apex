@@ -22,7 +22,21 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   lecture de région (recherche dans `src` et `electron` le 2026-12-27).
 - Souhait distinct, moins pressé : parmi les découpes imprimables, favoriser les frontières situées dans les creux et
   les angles rentrants, sans IA, à mesurer avant adoption.
-- État : ouverte.
+- Réponse du moteur (2026-12-27) : après un tranchage Element Ardor réussi, la ligne de résultat porte
+  `regions_file`, chemin de `<nom>.regions.json` écrit à côté du G-code. Contrat inchangé (champ facultatif).
+  - Contenu : `mesh` {`vertices`, `faces`} et `regions` [{`id`, `rank`, `predecessors`, `direction`, `faces`, `anchor`}].
+  - Les indices `faces` se rapportent à `mesh.faces`, le maillage du moteur (réparé si besoin), pas au fichier importé.
+    Coordonnées en mm, repère du plateau : modèle déplacé en z de `placement_offset_z`.
+  - Couches et G-code : **pas de lien**. Le G-code ne porte ni numéro de couche ni de région (en ajouter le changerait).
+  - `rank` et `predecessors` sont le graphe de la segmentation ; l'ordre d'impression par défaut suit le champ, pas ce
+    rang. `direction` n'est pas l'axe de la tête. Ne pas les présenter comme tels.
+  - `id` peut changer d'un tranchage à l'autre : rattacher un nom par `anchor`.
+  - Mesuré (TetraNet) : death 24 régions (9 de moins de 10 faces), turkish 40 (26), Benchy basse résolution 44 (33),
+    l_shape, l-triple et real_overhang 1 ; fichier de 0,34 Mo au plus. L'interface aura intérêt à regrouper ou masquer
+    les très petites régions.
+  - Element Aeolis : pas de régions, pas de champ.
+- Souhait distinct (frontières dans les creux) : non traité.
+- État : faite côté moteur (apex-engine `084f3266`, commit local non poussé) ; interface à faire.
 
 ### R-047 — Fusionner la branche `mac-build` : moteur compilé et testé sous macOS
 - De : apex-ui (session à carte blanche de l'utilisateur, 2026-12-10) | À : apex-engine | Contrat : aucun (construction et CI) | Ouverte : 2026-12-10
