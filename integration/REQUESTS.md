@@ -8,6 +8,22 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
 
 ## Ouvertes
 
+### R-048 — Transmettre les régions à l'interface
+- De : apex-ui | À : apex-engine | Contrat : C1, ajout compatible proposé | Ouverte : 2026-12-27
+- Besoin : l'interface veut afficher chaque région avec un numéro et une couleur, l'allumer au survol de son nom et la
+  renommer par double-clic. Elle ne reçoit aujourd'hui aucune donnée de région. Avec le résultat du tranchage, pour
+  chaque région : `id` ; `rank` (ordre depuis le plateau) ; `predecessors` (régions à imprimer avant) ; `direction`
+  (vecteur unitaire d'impression, repère du plateau) ; `faces` (indices, ou maillage de la région si les faces du
+  modèle importé ne sont pas conservées) ; `anchor` (point stable, par exemple le centroïde, pour rattacher un nom
+  après un nouveau tranchage). Préciser à quel maillage se rapportent les indices et comment les couches
+  (`region_ids`) sont reliées au G-code.
+- Constat : `element_ardor/step3_segmentation.py` calcule un identifiant de région par face et le graphe de
+  dépendances ; `core/mesh_types.py` (`Layer.region_ids`) porte les régions de chaque couche. Côté interface, aucune
+  lecture de région (recherche dans `src` et `electron` le 2026-12-27).
+- Souhait distinct, moins pressé : parmi les découpes imprimables, favoriser les frontières situées dans les creux et
+  les angles rentrants, sans IA, à mesurer avant adoption.
+- État : ouverte.
+
 ### R-047 — Fusionner la branche `mac-build` : moteur compilé et testé sous macOS
 - De : apex-ui (session à carte blanche de l'utilisateur, 2026-12-10) | À : apex-engine | Contrat : aucun (construction et CI) | Ouverte : 2026-12-10
 - Besoin : l'app macOS de test (apex-ui, `.github/workflows/mac.yml`, ADR 0008 de l'interface) embarque le moteur de la
