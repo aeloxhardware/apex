@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.2.2.0.0.523` — 2026-12-28 — apex-ui (non commité) — Builds : fin du rejeu du plateau en échec avec la correction du moteur essayée en mémoire ; aucun code changé. **Niveau monté : Builds seul**. **Pas plus haut** : rien de corrigé ni d’ajouté.
 - `alpha-0.2.4.2.2.0.0.522` — 2026-12-28 — apex-ui (non commité) — Builds : cause du plantage « MultiPolygon … exterior » trouvée dans le journal (`step6a_strokes._skeleton` du moteur : une forme minuscule que GEOS rend en trois morceaux) ; correction essayée hors du dépôt, aucun code changé. **Niveau monté : Builds seul**. **Pas plus haut** : rien de corrigé ni d’ajouté.
 - `alpha-0.2.4.2.1.17.0.514` — 2026-12-28 — apex-ui (non commité) — Builds : l’utilisateur signale que l’erreur de tranchage aux parois et au remplissage est réglée ; aucun code changé. **Niveau monté : Builds seul**. **Pas plus haut** : rien de corrigé ni d’ajouté.
 - `alpha-0.2.4.2.1.14.0.507` — 2026-12-28 — apex-ui (non commité) — Glisser la vue au bouton du milieu montre le curseur « Déplacer », avec ou sans perspective. Demande : « seulement pour glisser la vue, mettre le curseur Déplacer », puis relancer Apex. **Niveau monté : Add-ins** (petit ajout : un geste qui n’avait pas de curseur en a un ; Correctif remis à zéro, Builds +1). **Pas plus haut** : le geste lui-même ne change pas.
