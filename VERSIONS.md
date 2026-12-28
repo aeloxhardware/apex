@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.2.2.2.4.543` — 2026-12-28 — apex-engine — Builds : diagnostic des arches de death imprimées en l’air (les couches planes, `field_solver.planar`, les commencent sous leur attache) ; aucun code changé. Demande : « Reprendre le versionnage » et continuer sur les arches. **Niveau monté : Builds seul**. **Pas Correctif ni plus haut** : la cause est trouvée, rien n’est corrigé.
 - `alpha-0.2.4.2.2.2.4.539` — 2026-12-28 — apex-engine — Builds : début de session, lecture de la version et des demandes ouvertes ; aucun code changé. Demande : « Prêt pour une super soirée de développement ? ». **Niveau monté : Builds seul** (une simple réponse). **Pas plus haut** : rien n’est corrigé ni ajouté.
 - `alpha-0.2.4.2.2.2.4.538` — 2026-12-28 — apex-engine @ f226469c — Builds : relecture de l’état du dépôt ; aucun code changé. Ligne ajoutée après coup (manquait au journal). **Pas plus haut** : aucun changement.
 - `alpha-0.2.4.2.2.2.4.537` — 2026-12-28 — apex-engine @ d83b8aab (poussé) — Builds : G-code de death envoyé à l’utilisateur, tranché avec deux correctifs pas encore intégrés à `main` (ponts, taches des flancs) ; aucun code changé dans `main`. Demande : « Puis-je avoir le Gcode de death? ». **Niveau monté : Builds seul**. **Pas plus haut** : rien n’est encore intégré.
