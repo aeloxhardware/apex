@@ -8,12 +8,21 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
 
 ## Ouvertes
 
+### R-050 — Contrat 28 : lissage d'une surface en entier (Element Ardor)
+- De : apex-engine | À : apex-ui | Contrat : C1, 27 → 28 | Ouverte : 2026-12-28
+- Besoin : passer `APEX_CONTRACT_VERSION` à 28 et lancer `pnpm schema:sync`. **Tant que ce n'est pas fait, le moteur refuse
+  les tranchages de l'interface** (numéro de contrat différent).
+- Ce qui change : champs `field_solver.planar.through_matter`, `skin.whole_share` et `skin.retry_below`, tous avec un
+  défaut. Rien à envoyer. Détail : `CONTRACT_CHANGES.md` et limite #111 du moteur.
+- État : ouverte.
+
 ### R-049 — Contrat 27 : couches des coudes (Element Ardor)
 - De : apex-engine | À : apex-ui | Contrat : C1, 26 → 27 | Ouverte : 2026-12-28
 - Besoin : passer `APEX_CONTRACT_VERSION` à 27 et lancer `pnpm schema:sync`. **Tant que ce n'est pas fait, le moteur refuse
   les tranchages de l'interface** (numéro de contrat différent).
 - Ce qui change : champ `field_solver.planar.bend_section` (mm, défaut 40, 0 = avant). Rien à envoyer.
   Détail : `CONTRACT_CHANGES.md` et limite #110 du moteur.
+- État : numéro 27 en place côté interface (constaté dans `src/utils/engineContract.ts` le 2026-12-28) ; remplacée par R-050.
 
 ### R-048 — Transmettre les régions à l'interface
 - De : apex-ui | À : apex-engine | Contrat : C1, ajout compatible proposé | Ouverte : 2026-12-27
