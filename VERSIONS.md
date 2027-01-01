@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.6.1.1.0.668` — 2027-01-01 — apex-engine — Builds : réponse sur la rémunération du défi ; aucun code changé, contrat 33 inchangé. Demande : un message sur la somme promise pour le défi. **Niveau monté : Builds** (667 → 668), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.667` — 2027-01-01 — apex-engine — Builds : difficulté du défi C++ ; aucun code changé, contrat 33 inchangé. Demande : « À quel point c'est dur? ». **Niveau monté : Builds** (666 → 667), niveau par défaut d'une question. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.666` — 2027-01-01 — apex-engine — Builds : nombre de lignes du fichier du défi C++ ; aucun code changé, contrat 33 inchangé. Demande : « Le fichier fait combien de lignes à analyser ». **Niveau monté : Builds** (665 → 666), niveau par défaut d'une question. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.665` — 2027-01-01 — apex-engine — Builds : vérification du contenu de l'archive du défi C++ ; aucun code changé, contrat 33 inchangé. Demande : « Le zip inclus les fichiers ? ». **Niveau monté : Builds** (664 → 665), niveau par défaut d'une question. **Pas plus haut** : rien corrigé ni ajouté.
