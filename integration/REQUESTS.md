@@ -8,51 +8,14 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
 
 ## Ouvertes
 
-### R-050 — Contrat 28 : lissage d'une surface en entier (Element Ardor)
-- De : apex-engine | À : apex-ui | Contrat : C1, 27 → 28 | Ouverte : 2026-12-28
-- Besoin : passer `APEX_CONTRACT_VERSION` à 28 et lancer `pnpm schema:sync`. **Tant que ce n'est pas fait, le moteur refuse
-  les tranchages de l'interface** (numéro de contrat différent).
-- Ce qui change : champs `field_solver.planar.through_matter`, `skin.whole_share` et `skin.retry_below`, tous avec un
-  défaut. Rien à envoyer. Détail : `CONTRACT_CHANGES.md` et limite #111 du moteur.
+### R-051 — G-code hors des courses de la machine accepté sans avertissement
+- De : apex-ui | À : apex-engine | Contrat : C2 | Ouverte : 2026-12-31
+- Besoin : le moteur devrait refuser, ou au moins signaler, un G-code qui sort des courses déclarées par la machine.
+- Constat : `res/test_models/death.stl` envoyé tel quel (coordonnées d'origine, non recentrées) avec la machine XYZAB de
+  l'interface. Résultat `ok`, `warnings` vide, alors que le G-code commande X de 319,9 à 432,2 mm et Y de 286,3 à 430,0 mm pour
+  des courses déclarées de −110 à 110 dans `apex_kinematics_json`. L'interface recentre le plateau avant l'envoi : le cas
+  touche surtout les appels directs et les pièces trop grandes ou posées au bord.
 - État : ouverte.
-
-### R-049 — Contrat 27 : couches des coudes (Element Ardor)
-- De : apex-engine | À : apex-ui | Contrat : C1, 26 → 27 | Ouverte : 2026-12-28
-- Besoin : passer `APEX_CONTRACT_VERSION` à 27 et lancer `pnpm schema:sync`. **Tant que ce n'est pas fait, le moteur refuse
-  les tranchages de l'interface** (numéro de contrat différent).
-- Ce qui change : champ `field_solver.planar.bend_section` (mm, défaut 40, 0 = avant). Rien à envoyer.
-  Détail : `CONTRACT_CHANGES.md` et limite #110 du moteur.
-- État : numéro 27 en place côté interface (constaté dans `src/utils/engineContract.ts` le 2026-12-28) ; remplacée par R-050.
-
-### R-048 — Transmettre les régions à l'interface
-- De : apex-ui | À : apex-engine | Contrat : C1, ajout compatible proposé | Ouverte : 2026-12-27
-- Besoin : l'interface veut afficher chaque région avec un numéro et une couleur, l'allumer au survol de son nom et la
-  renommer par double-clic. Elle ne reçoit aujourd'hui aucune donnée de région. Avec le résultat du tranchage, pour
-  chaque région : `id` ; `rank` (ordre depuis le plateau) ; `predecessors` (régions à imprimer avant) ; `direction`
-  (vecteur unitaire d'impression, repère du plateau) ; `faces` (indices, ou maillage de la région si les faces du
-  modèle importé ne sont pas conservées) ; `anchor` (point stable, par exemple le centroïde, pour rattacher un nom
-  après un nouveau tranchage). Préciser à quel maillage se rapportent les indices et comment les couches
-  (`region_ids`) sont reliées au G-code.
-- Constat : `element_ardor/step3_segmentation.py` calcule un identifiant de région par face et le graphe de
-  dépendances ; `core/mesh_types.py` (`Layer.region_ids`) porte les régions de chaque couche. Côté interface, aucune
-  lecture de région (recherche dans `src` et `electron` le 2026-12-27).
-- Souhait distinct, moins pressé : parmi les découpes imprimables, favoriser les frontières situées dans les creux et
-  les angles rentrants, sans IA, à mesurer avant adoption.
-- Réponse du moteur (2026-12-27) : après un tranchage Element Ardor réussi, la ligne de résultat porte
-  `regions_file`, chemin de `<nom>.regions.json` écrit à côté du G-code. Contrat inchangé (champ facultatif).
-  - Contenu : `mesh` {`vertices`, `faces`} et `regions` [{`id`, `rank`, `predecessors`, `direction`, `faces`, `anchor`}].
-  - Les indices `faces` se rapportent à `mesh.faces`, le maillage du moteur (réparé si besoin), pas au fichier importé.
-    Coordonnées en mm, repère du plateau : modèle déplacé en z de `placement_offset_z`.
-  - Couches et G-code : **pas de lien**. Le G-code ne porte ni numéro de couche ni de région (en ajouter le changerait).
-  - `rank` et `predecessors` sont le graphe de la segmentation ; l'ordre d'impression par défaut suit le champ, pas ce
-    rang. `direction` n'est pas l'axe de la tête. Ne pas les présenter comme tels.
-  - `id` peut changer d'un tranchage à l'autre : rattacher un nom par `anchor`.
-  - Mesuré (TetraNet) : death 24 régions (9 de moins de 10 faces), turkish 40 (26), Benchy basse résolution 44 (33),
-    l_shape, l-triple et real_overhang 1 ; fichier de 0,34 Mo au plus. L'interface aura intérêt à regrouper ou masquer
-    les très petites régions.
-  - Element Aeolis : pas de régions, pas de champ.
-- Souhait distinct (frontières dans les creux) : non traité.
-- État : faite côté moteur (apex-engine `084f3266`, commit local non poussé) ; interface à faire.
 
 ### R-047 — Fusionner la branche `mac-build` : moteur compilé et testé sous macOS
 - De : apex-ui (session à carte blanche de l'utilisateur, 2026-12-10) | À : apex-engine | Contrat : aucun (construction et CI) | Ouverte : 2026-12-10
@@ -71,16 +34,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   Pistes non vérifiées : contraction en FMA (défaut de clang sur ARM) dans scipy et numpy, côté référence ; la sphère est à
   reproduire. Conséquence possible pour le testeur : refus d'importer certains modèles lisses sous macOS.
 - État : ouverte.
-
-### R-046 — Contrat 15 : G-code XYZAB sans demi-tour de tête
-- De : apex-engine | À : apex-ui | Contrat : C1 (le G-code XYZAB change : contrat 15) | Ouverte : 2026-11-29
-- Besoin : aucun champ ne change. Le G-code de la machine XYZAB change (limite #98 du moteur) : les angles A et B
-  restaient sur deux écritures équivalentes d'une même direction de buse, et la tête faisait des demi-tours entre deux
-  points (pivot jusqu'à 40 mm sous le plateau). Aetheris-4 : G-code inchangé. Tant que l'interface envoie un autre
-  numéro, chaque tranchage est refusé (code 2).
-- À faire, interface : `APEX_CONTRACT_VERSION = 15`, `pnpm schema:sync`. Tout G-code XYZAB antérieur est dangereux pour
-  une vraie machine.
-- État : faite le 2026-11-29 (apex-ui @ 6058c72, alpha-0.2.3.1.11.0.16.223 : `APEX_CONTRACT_VERSION = 15`, `schema:sync`, `--check` vert). Moteur : commit apex-engine `alpha-0.2.3.1.11.0.15.222`.
+- Constat du 2026-12-31 : `mac-build` date du 2026-12-10, avant le contrat 24 ; l'interface est au contrat 33. Une app macOS construite avec cette branche verrait ses tranchages refusés (code 2). À faire d'abord : mettre `mac-build` à jour depuis `main`, puis fusionner.
 
 ### R-045 — Machine XYZAB facultative (tête A puis B, plateau en Y)
 - De : apex-engine | À : apex-ui | Contrat : C1, ajout compatible (contrat 14 inchangé) | Ouverte : 2026-11-28
@@ -95,56 +49,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   `machine_profile.toolhead_envelope`, `support_check.tool_axis_check`, `runtime.gcode_workers` ; défaut
   `field_solver.planar.lean_deg` = 30 (coupé par le moteur sur l'Aetheris-4).
 - État : ouverte (moteur fait : commit apex-engine `alpha-0.2.3.1.10.0.0.221` et `alpha-0.2.3.1.11.0.0.221`). Interface, 2026-12-01 (apex-ui @ f37ed47, `alpha-0.2.3.1.12.0.0.224`) : schéma synchronisé, l'Aetheris-4 du profil devient la machine XYZAB (pas de menu : décision de l'utilisateur), aperçu du G-code XYZAB. Reste : plateau carré dans la vue, modèle 3D de la tête.
-
-### R-033 — Contrat 4 : contours ramenés sur la surface d'origine par défaut
-- De : apex-engine | À : apex-ui | Contrat : C1 (le défaut change le G-code : contrat 4) | Ouverte : 2026-11-17
-- Besoin : le moteur passe `PipelineParams.skin_projection` (étape 5c) de `null` à actif par défaut, ce qui change le
-  G-code ; le contrat passe de 3 à 4. Tant que l'interface envoie `"contract": 3`, chaque tranchage est refusé (code 2).
-- Constat : contours de couche, écart p99 au STL (TetraNet, maille 1,0 mm) : death 0,294 → 0,017 mm, Benchy officiel
-  0,187 → 0,014 mm, turkish 0,232 → 0,136 mm ; TetGen death 0,032 → 0,001 mm. Durée 0 à +11 %, points de trajectoire
-  +7 à +9 %. Détail : `apex-engine/tetranet/docs/RAPPORT.md`, `apex-engine/CONTRACT_CHANGES.md` (contrat 4).
-- Ce que l'interface doit faire : `APEX_CONTRACT_VERSION = 4`, recopier `config/params.schema.json`, et, si le panneau
-  des réglages montre `skin_projection`, afficher le nouveau défaut. L'ancien G-code : `"skin_projection": null`.
-- État : faite le 2026-12-01 (moteur : apex-engine @ 5af78794 ; interface : apex-ui @ 6058c72 puis f37ed47). `APEX_CONTRACT_VERSION = 15` (≥ 4, contrat 4 absorbé par les contrats 5 à 15 : plus aucun tranchage refusé en code 2) ; `src/generated/params.schema.json` resynchronisé, il porte `skin_projection` (`SkinProjectionParams`, défaut ACTIF : `in_layer` true, `chord_tolerance` 0,02, `max_rounds` 3, `max_shift` 1,5, `crease_angle_deg` 8) ; `pnpm schema:verify` vert (« schéma et contrat 15 cohérents »). Le panneau Paramètres › Algorithme (avancé) est généré depuis ce schéma : il affiche donc le nouveau défaut sans code propre à ce réglage. Reste à l'utilisateur : régler `skin_projection` sur `null` pour retrouver l'ancien G-code.
-
-### R-032 — Resynchroniser le schéma du moteur et lancer le moteur sans variable d'environnement
-- De : apex-engine | À : apex-ui | Contrat : C1 (ajout compatible) | Ouverte : 2026-11-07
-- Besoin : le moteur (apex-engine @ 8e9b1a9b) a ajouté trois champs OPTIONNELS à `PipelineParams`, désactivés par défaut :
-  `runtime` (`native`, `gpu`, `grid_mode`, `tetgen_worker`, `tetgen_log`, `speculative_tetgen`, `step6_threads`),
-  `skin_projection` et `tetranet_feature_angle_deg`. Le G-code est inchangé par défaut (contrat toujours à 3).
-- À faire, interface : (1) `pnpm schema:sync` puis commiter la copie ; (2) si le lanceur du moteur positionnait
-  `APEX_USE_CPP=1` (ou `APEX_TETGEN_WORKER`, `APEX_USE_GPU`) dans l'environnement du processus, envoyer à la place
-  `"params": {"runtime": {"native": true}}` : ces variables ne sont plus lues. (3) Rien d'autre n'est requis.
-- État : ouverte.
-
-### R-028 — Colorer l'aperçu d'Element Aeolis d'après le type de chaque ligne
-- De : apex-engine | À : apex-ui | Contrat : C4 (ajout compatible) | Ouverte : 2026-11-01
-- Besoin (utilisateur, 2026-11-01) : qu'Aeolis identifie ses différentes lignes pour pouvoir les colorer.
-- Moteur (apex-engine@e8cb91ed) : fait. Chaque polyligne extrudée d'Aeolis est précédée de `;TYPE:<type>` (convention de
-  Cura), écrit à chaque changement de type et remis à zéro à chaque couche (`; <layer> k`) : `WALL-OUTER`, `WALL-INNER`,
-  `FILL` (remplissage creux), `SKIN` (peau pleine, dessus et dessous). Les deux moteurs d'Aeolis l'écrivent. Les trajets à vide
-  suivent l'étiquette de la ligne qu'ils précèdent. Pas de `BRIDGE`, `SUPPORT` ni `TRAVEL`. Le G-code polaire (Element Ardor)
-  n'en porte pas encore (seulement `; --- corps ---` / `; --- lissage ---`).
-- À faire, interface : lire `;TYPE:` dans `gcodeParse.ts` (état courant jusqu'à la prochaine étiquette ou `; <layer>`), choisir
-  une couleur par type, la proposer dans l'aperçu. Les étiquettes sont des commentaires : `gcodeWriter.ts` doit les conserver.
-- État : ouverte (moteur fait ; interface à faire).
-
-### R-027 — Profil d'imprimante : deux réglages de buse pour Element Aeolis
-- De : apex-engine | À : apex-ui | Contrat : C1 (le défaut change le G-code : contrat 3, confirmé le 2026-11-04) | Ouverte : 2026-10-31
-- Besoin (utilisateur, 2026-10-31) : Aeolis doit trancher tous les modèles (erreur « n'est pas une surface en hauteur » levée) et
-  l'utilisateur doit régler la buse selon son imprimante, défauts très bas pour ne pas casser les conduits de ventilation serrés.
-- Moteur (apex-engine@6f879069) : fait. `AeolisSliceParams` : `nozzle_angle_deg` (10, « Angle de la buse », pente max de la surface
-  voisine depuis l'horizontale), `nozzle_reach` (2 mm, « Longueur maximale atteignable par la buse », dénivelé max pointe / matière
-  voisine), `enforce_nozzle_limits` (vrai), `mode` (`auto`). Résultat : `report.mode`, `report.fallback_reason`, `report.relief_mm` ;
-  refus `not_sliceable` ; `not_a_heightfield` seulement avec `mode: heightfield`. Schéma : `config/params.schema.json`.
-- À faire, interface : exposer les deux réglages dans le profil d'imprimante (C7) et le formulaire Aeolis ; ne plus traduire
-  l'absence de surface en hauteur en erreur ; afficher `report.mode` si utile. Le libellé de l'étape `heightfield` (« Modèle de
-  surface en hauteur ») devient « Analyse du modèle » en mode général.
-- **Confirmé par l'utilisateur (2026-11-04)** : le sens des deux réglages est juste ; « Angle de la buse » est renommé
-  **« Angle maximum buse-paroi »** ; les défauts bas (10° / 2 mm) sont **gardés** pour éliminer les défauts. Un défaut qui change le
-  G-code incrémente le contrat : **contrat 3** (`CONTRACT_CHANGES.md`). L'interface passe `APEX_CONTRACT_VERSION` à 3 (fait dans
-  la PR d'apex-ui, à fusionner APRÈS celle du moteur : la construction échoue si les deux versions diffèrent).
-- État : ouverte (moteur fait, contrat 3 ; interface : libellé et contrat faits, formulaire à faire).
+- Constat du 2026-12-31 : le plateau carré est fait (`plateDims.ts`, 220 × 220 mm). Reste seulement le modèle 3D de la nouvelle tête (CAO).
 
 ### R-012 — Monter `apex` : copie des deux dépôts et première release
 - De : apex | À : apex | Contrat : — | Ouverte : 2026-10-25
@@ -251,6 +156,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   `"tetgen"`, à lui de dire s'il veut le changer. Vérifié (apex-ui, 2026-10-28) : `death` tranché avec TetraNet en 20 s, sans
   refus. À savoir : le journal du moteur dit « TetraNet : raffinement près du plateau pas encore porté, ignoré »
   (`near_platform_resolution` sans effet avec TetraNet).
+- Interface, 2026-12-31 (non commité) : le texte est composé depuis `diagnostic` (`utils/surfaceDiagnostic.ts`), avec repli sur le message du moteur. Vérifié avec un vrai refus (`l_shape_overhang` abîmé exprès) : texte identique à celui du moteur. **Tout est fait : à fermer au commit.**
 
 ### R-019 — Version de l'application à l'ordre du jour : `VERSIONS.md` en retard sur le moteur
 - De : apex-engine | À : apex | Contrat : — | Ouverte : 2026-10-27
@@ -264,26 +170,6 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
 - État : question à l'utilisateur. Le moteur a avancé le numéro à `alpha-0.2.2.0.2.0.0.221` (majeur +1 pour la voie
   chaleur seule, puis deux « mineur » pour cette session : en-tête chiffré + tête de l'interface, puis progression réelle)
   pour ne pas laisser `VERSION` en retard ; **à corriger si le retrait FEM/Bird n'est pas un niveau majeur**.
-
-### R-022 — Séparer « Import » et « Tétraédralisation » dans les étapes
-- De : utilisateur (via apex-ui) | À : apex-engine | Contrat : C3 | Ouverte : 2026-10-28
-- Besoin (décision de l'utilisateur) : la fenêtre de tranchage affiche deux lignes à la place de « Lecture et maillage
-  volumique du modèle » : **« Import »** puis **« Tétraédralisation du maillage triangulé »**, chacune avec sa propre
-  barre. Le moteur doit donc publier deux étapes au lieu d'une.
-- Constat (`apex-engine@83bf565c`) : `PIPELINE_STEPS` (`main.py:395`) a une seule étape `ingest` (« Lecture et maillage
-  volumique du modele ») ; l'étape 1 émet déjà des jalons (lecture, réparation, maillage volumique, R-017), qui se
-  rangent naturellement dans les deux nouvelles étapes. L'interface lit la liste de `main.py steps` : rien à changer
-  chez elle pour une étape de plus (ajout compatible, le numéro de contrat peut rester 2 si tu le juges ainsi).
-- Proposition (le moteur choisit) : identifiants `import` (lecture, réparation de la surface) et `tetrahedralization`
-  (TetGen ou TetraNet) ; `ingest` disparaît de la liste. Les libellés affichés sont ceux de l'interface
-  (`src/utils/sliceStepLabels.ts`, déjà prêts pour ces deux identifiants, avec les accents que le journal du moteur
-  n'a pas) ; garde l'ancien identifiant dans `CONTRACT_CHANGES.md`.
-- Côté interface : en attendant, l'étape unique `ingest` s'affiche « Import et tétraédralisation du maillage triangulé ».
-- État : **faite côté moteur** (apex-engine@62b4698b, 2026-10-28) : `main.py steps` liste `import` (« Import du modele ») puis
-  `tetrahedralization` (« Tetraedralisation du maillage triangule ») au lieu de `ingest`, chacune de 0 à 1 ; l'étape 1 bascule
-  de l'une à l'autre quand la surface est lue, nettoyée et réparée (TetraNet : après la lecture). L'ancien slug `ingest` a disparu
-  des lignes de progression ; entrée dans `CONTRACT_CHANGES.md`, numéro de contrat inchangé (2). À fermer quand l'interface
-  l'a vérifié dans un tranchage réel.
 
 ### R-023 — Expliquer chaque paramètre exposé à l'utilisateur
 - De : utilisateur (via apex-ui) | À : apex-engine | Contrat : C1 | Ouverte : 2026-10-28
@@ -309,6 +195,169 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
      `scripts/gen_params.py` dans `params.schema.json` à partir des commentaires du code, pour que l'explication
      voyage avec le schéma (alors l'interface cesse de les recopier).
 - État : ouverte.
+
+### R-024 — Second algorithme : tranchage non planaire « surface en hauteur » ; hauteurs de couche du profil
+- De : apex-engine | À : apex-ui | Contrat : C1, C2 | Ouverte : 2026-10-29
+- Besoin (décision de l'utilisateur, 2026-10-29) : le moteur a un second algorithme, indépendant du pipeline 5 axes
+  (`nonplanar/`, buse verticale, couches `z = S_k(x,y)` sur les surfaces en hauteur, v0). **Le plancher et le plafond
+  d'épaisseur de couche sont définis par le profil de l'imprimante, donc par l'interface** ; défauts 0,1 et 0,25 mm.
+  L'option « inter-couches » (couches locales là où l'espacement dépasse le plafond) est activée par défaut.
+- Constat (apex-engine, `nonplanar/`) : `SliceParams.min_layer_height` / `max_layer_height` (mm),
+  `layer_height` (nominal, facultatif), `first_layer_height`, `intermediate_layers` (booléen). Entrée : un maillage qui est une
+  surface en hauteur (sinon `NotAHeightfieldError`). Pas encore branché dans `main.py`, dans `main.py steps` ni dans le
+  schéma : le contrat n'a pas changé.
+- À faire : interface — champs plancher/plafond dans le profil d'imprimante et choix du mode de tranchage ; moteur —
+  brancher le mode dans `main.py slice` (champ de requête, étapes de progression, refus code 3 pour un maillage qui n'est pas
+  une surface en hauteur) quand l'utilisateur décide de l'exposer, avec entrée dans `CONTRACT_CHANGES.md`.
+- **Moteur : fait le 2026-10-30** (apex-engine@712ca806, sur `main`) : `main.py slice --request` accepte le champ facultatif
+  `algorithm` (`element-ardor` par défaut, `element-aeolis`) ; avec Aeolis, `params` est un `AeolisSliceParams` (nouvelle racine
+  du schéma C1, à recopier par `sync-engine-schema`) et `gcode_params` est refusé (code 2) ; un maillage qui n'est pas une
+  surface en hauteur donne le statut `not_a_heightfield` (code 3, `message` lisible) ; même objet résultat qu'Ardor (`gcode`,
+  `report`, `warnings`) plus `algorithm`, `layers`, `collisions_detected`, `placement_offset_z` ; avertissement `head_collisions`.
+  Étapes : `main.py steps --algorithm element-aeolis` (R-026). Détail : `CONTRACT_CHANGES.md` (ajouts du 2026-10-30).
+- À faire côté interface : champ `algorithm` dans la requête selon le mode choisi, plancher/plafond de couche du profil dans
+  `params.min_layer_height` / `max_layer_height`, option `intermediate_layers`, affichage du refus `not_a_heightfield` et de
+  l'avertissement `head_collisions`. Le moteur n'a pas appliqué `center_xy` ni la position des modèles du plateau : Aeolis
+  tranche UN modèle (`place_on_bed` le pose à z = 0).
+- État : moteur fait, interface à faire.
+- Interface, 2026-12-31 (non commité) : réglage « Inter-couches » ajouté au mode Aeolis (`utils/aeolisInterLayers.ts`), envoyé seulement s'il est coupé ; tranchage réel de `plate_6` accepté avec `intermediate_layers: false`. Plancher et plafond, `algorithm`, `head_collisions` et `not_a_heightfield` étaient déjà faits. **Tout est fait : à fermer au commit.**
+
+## Fermées
+
+### R-050 — Contrat 28 : lissage d'une surface en entier (Element Ardor)
+- De : apex-engine | À : apex-ui | Contrat : C1, 27 → 28 | Ouverte : 2026-12-28
+- Besoin : passer `APEX_CONTRACT_VERSION` à 28 et lancer `pnpm schema:sync`. **Tant que ce n'est pas fait, le moteur refuse
+  les tranchages de l'interface** (numéro de contrat différent).
+- Ce qui change : champs `field_solver.planar.through_matter`, `skin.whole_share` et `skin.retry_below`, tous avec un
+  défaut. Rien à envoyer. Détail : `CONTRACT_CHANGES.md` et limite #111 du moteur.
+- État : ouverte.
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : les deux dépôts sont au contrat 33 et `schema:verify` est vert. Tranchage réel du 2026-12-31 par le code de l'interface (contrat 33) : `death` accepté et tranché.
+
+### R-049 — Contrat 27 : couches des coudes (Element Ardor)
+- De : apex-engine | À : apex-ui | Contrat : C1, 26 → 27 | Ouverte : 2026-12-28
+- Besoin : passer `APEX_CONTRACT_VERSION` à 27 et lancer `pnpm schema:sync`. **Tant que ce n'est pas fait, le moteur refuse
+  les tranchages de l'interface** (numéro de contrat différent).
+- Ce qui change : champ `field_solver.planar.bend_section` (mm, défaut 40, 0 = avant). Rien à envoyer.
+  Détail : `CONTRACT_CHANGES.md` et limite #110 du moteur.
+- État : numéro 27 en place côté interface (constaté dans `src/utils/engineContract.ts` le 2026-12-28) ; remplacée par R-050.
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : absorbée par R-050 (contrat 33 des deux côtés).
+
+### R-048 — Transmettre les régions à l'interface
+- De : apex-ui | À : apex-engine | Contrat : C1, ajout compatible proposé | Ouverte : 2026-12-27
+- Besoin : l'interface veut afficher chaque région avec un numéro et une couleur, l'allumer au survol de son nom et la
+  renommer par double-clic. Elle ne reçoit aujourd'hui aucune donnée de région. Avec le résultat du tranchage, pour
+  chaque région : `id` ; `rank` (ordre depuis le plateau) ; `predecessors` (régions à imprimer avant) ; `direction`
+  (vecteur unitaire d'impression, repère du plateau) ; `faces` (indices, ou maillage de la région si les faces du
+  modèle importé ne sont pas conservées) ; `anchor` (point stable, par exemple le centroïde, pour rattacher un nom
+  après un nouveau tranchage). Préciser à quel maillage se rapportent les indices et comment les couches
+  (`region_ids`) sont reliées au G-code.
+- Constat : `element_ardor/step3_segmentation.py` calcule un identifiant de région par face et le graphe de
+  dépendances ; `core/mesh_types.py` (`Layer.region_ids`) porte les régions de chaque couche. Côté interface, aucune
+  lecture de région (recherche dans `src` et `electron` le 2026-12-27).
+- Souhait distinct, moins pressé : parmi les découpes imprimables, favoriser les frontières situées dans les creux et
+  les angles rentrants, sans IA, à mesurer avant adoption.
+- Réponse du moteur (2026-12-27) : après un tranchage Element Ardor réussi, la ligne de résultat porte
+  `regions_file`, chemin de `<nom>.regions.json` écrit à côté du G-code. Contrat inchangé (champ facultatif).
+  - Contenu : `mesh` {`vertices`, `faces`} et `regions` [{`id`, `rank`, `predecessors`, `direction`, `faces`, `anchor`}].
+  - Les indices `faces` se rapportent à `mesh.faces`, le maillage du moteur (réparé si besoin), pas au fichier importé.
+    Coordonnées en mm, repère du plateau : modèle déplacé en z de `placement_offset_z`.
+  - Couches et G-code : **pas de lien**. Le G-code ne porte ni numéro de couche ni de région (en ajouter le changerait).
+  - `rank` et `predecessors` sont le graphe de la segmentation ; l'ordre d'impression par défaut suit le champ, pas ce
+    rang. `direction` n'est pas l'axe de la tête. Ne pas les présenter comme tels.
+  - `id` peut changer d'un tranchage à l'autre : rattacher un nom par `anchor`.
+  - Mesuré (TetraNet) : death 24 régions (9 de moins de 10 faces), turkish 40 (26), Benchy basse résolution 44 (33),
+    l_shape, l-triple et real_overhang 1 ; fichier de 0,34 Mo au plus. L'interface aura intérêt à regrouper ou masquer
+    les très petites régions.
+  - Element Aeolis : pas de régions, pas de champ.
+- Souhait distinct (frontières dans les creux) : non traité.
+- État : faite côté moteur (apex-engine `084f3266`, commit local non poussé) ; interface à faire.
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : Tranchage réel du 2026-12-31 par le code de l'interface (contrat 33) : `death` rend `regions_file` avec 24 régions. L'interface les liste, les colore, les allume au survol et les renomme (`RegionsPanel.tsx`, `utils/regions.ts` ; affichage lu dans le code, pas revu à l'écran). Le souhait distinct (frontières dans les creux) n'est pas traité : à rouvrir en demande propre s'il est toujours voulu.
+
+### R-046 — Contrat 15 : G-code XYZAB sans demi-tour de tête
+- De : apex-engine | À : apex-ui | Contrat : C1 (le G-code XYZAB change : contrat 15) | Ouverte : 2026-11-29
+- Besoin : aucun champ ne change. Le G-code de la machine XYZAB change (limite #98 du moteur) : les angles A et B
+  restaient sur deux écritures équivalentes d'une même direction de buse, et la tête faisait des demi-tours entre deux
+  points (pivot jusqu'à 40 mm sous le plateau). Aetheris-4 : G-code inchangé. Tant que l'interface envoie un autre
+  numéro, chaque tranchage est refusé (code 2).
+- À faire, interface : `APEX_CONTRACT_VERSION = 15`, `pnpm schema:sync`. Tout G-code XYZAB antérieur est dangereux pour
+  une vraie machine.
+- État : faite le 2026-11-29 (apex-ui @ 6058c72, alpha-0.2.3.1.11.0.16.223 : `APEX_CONTRACT_VERSION = 15`, `schema:sync`, `--check` vert). Moteur : commit apex-engine `alpha-0.2.3.1.11.0.15.222`.
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : contrat 15 absorbé par les suivants (33 aujourd'hui).
+
+### R-033 — Contrat 4 : contours ramenés sur la surface d'origine par défaut
+- De : apex-engine | À : apex-ui | Contrat : C1 (le défaut change le G-code : contrat 4) | Ouverte : 2026-11-17
+- Besoin : le moteur passe `PipelineParams.skin_projection` (étape 5c) de `null` à actif par défaut, ce qui change le
+  G-code ; le contrat passe de 3 à 4. Tant que l'interface envoie `"contract": 3`, chaque tranchage est refusé (code 2).
+- Constat : contours de couche, écart p99 au STL (TetraNet, maille 1,0 mm) : death 0,294 → 0,017 mm, Benchy officiel
+  0,187 → 0,014 mm, turkish 0,232 → 0,136 mm ; TetGen death 0,032 → 0,001 mm. Durée 0 à +11 %, points de trajectoire
+  +7 à +9 %. Détail : `apex-engine/tetranet/docs/RAPPORT.md`, `apex-engine/CONTRACT_CHANGES.md` (contrat 4).
+- Ce que l'interface doit faire : `APEX_CONTRACT_VERSION = 4`, recopier `config/params.schema.json`, et, si le panneau
+  des réglages montre `skin_projection`, afficher le nouveau défaut. L'ancien G-code : `"skin_projection": null`.
+- État : faite le 2026-12-01 (moteur : apex-engine @ 5af78794 ; interface : apex-ui @ 6058c72 puis f37ed47). `APEX_CONTRACT_VERSION = 15` (≥ 4, contrat 4 absorbé par les contrats 5 à 15 : plus aucun tranchage refusé en code 2) ; `src/generated/params.schema.json` resynchronisé, il porte `skin_projection` (`SkinProjectionParams`, défaut ACTIF : `in_layer` true, `chord_tolerance` 0,02, `max_rounds` 3, `max_shift` 1,5, `crease_angle_deg` 8) ; `pnpm schema:verify` vert (« schéma et contrat 15 cohérents »). Le panneau Paramètres › Algorithme (avancé) est généré depuis ce schéma : il affiche donc le nouveau défaut sans code propre à ce réglage. Reste à l'utilisateur : régler `skin_projection` sur `null` pour retrouver l'ancien G-code.
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : contrat 4 absorbé par les suivants (33 aujourd'hui).
+
+### R-032 — Resynchroniser le schéma du moteur et lancer le moteur sans variable d'environnement
+- De : apex-engine | À : apex-ui | Contrat : C1 (ajout compatible) | Ouverte : 2026-11-07
+- Besoin : le moteur (apex-engine @ 8e9b1a9b) a ajouté trois champs OPTIONNELS à `PipelineParams`, désactivés par défaut :
+  `runtime` (`native`, `gpu`, `grid_mode`, `tetgen_worker`, `tetgen_log`, `speculative_tetgen`, `step6_threads`),
+  `skin_projection` et `tetranet_feature_angle_deg`. Le G-code est inchangé par défaut (contrat toujours à 3).
+- À faire, interface : (1) `pnpm schema:sync` puis commiter la copie ; (2) si le lanceur du moteur positionnait
+  `APEX_USE_CPP=1` (ou `APEX_TETGEN_WORKER`, `APEX_USE_GPU`) dans l'environnement du processus, envoyer à la place
+  `"params": {"runtime": {"native": true}}` : ces variables ne sont plus lues. (3) Rien d'autre n'est requis.
+- État : ouverte.
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : schéma synchronisé. Le moteur active lui-même son noyau C++ (`slice_cli.py`, `_with_native_kernel`) : rien à envoyer. La variable `APEX_USE_CPP`, sans effet, est retirée du lanceur (apex-ui, non commité).
+
+### R-028 — Colorer l'aperçu d'Element Aeolis d'après le type de chaque ligne
+- De : apex-engine | À : apex-ui | Contrat : C4 (ajout compatible) | Ouverte : 2026-11-01
+- Besoin (utilisateur, 2026-11-01) : qu'Aeolis identifie ses différentes lignes pour pouvoir les colorer.
+- Moteur (apex-engine@e8cb91ed) : fait. Chaque polyligne extrudée d'Aeolis est précédée de `;TYPE:<type>` (convention de
+  Cura), écrit à chaque changement de type et remis à zéro à chaque couche (`; <layer> k`) : `WALL-OUTER`, `WALL-INNER`,
+  `FILL` (remplissage creux), `SKIN` (peau pleine, dessus et dessous). Les deux moteurs d'Aeolis l'écrivent. Les trajets à vide
+  suivent l'étiquette de la ligne qu'ils précèdent. Pas de `BRIDGE`, `SUPPORT` ni `TRAVEL`. Le G-code polaire (Element Ardor)
+  n'en porte pas encore (seulement `; --- corps ---` / `; --- lissage ---`).
+- À faire, interface : lire `;TYPE:` dans `gcodeParse.ts` (état courant jusqu'à la prochaine étiquette ou `; <layer>`), choisir
+  une couleur par type, la proposer dans l'aperçu. Les étiquettes sont des commentaires : `gcodeWriter.ts` doit les conserver.
+- État : ouverte (moteur fait ; interface à faire).
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : types lus par `gcodeLineTypes.ts` (`WALL-OUTER`, `WALL-INNER`, `FILL`, `SKIN`) et conservés à la réécriture. Tranchage réel du 2026-12-31 par le code de l'interface (contrat 33) : les quatre types sont dans le G-code d'Aeolis, et Ardor en écrit aussi.
+
+### R-027 — Profil d'imprimante : deux réglages de buse pour Element Aeolis
+- De : apex-engine | À : apex-ui | Contrat : C1 (le défaut change le G-code : contrat 3, confirmé le 2026-11-04) | Ouverte : 2026-10-31
+- Besoin (utilisateur, 2026-10-31) : Aeolis doit trancher tous les modèles (erreur « n'est pas une surface en hauteur » levée) et
+  l'utilisateur doit régler la buse selon son imprimante, défauts très bas pour ne pas casser les conduits de ventilation serrés.
+- Moteur (apex-engine@6f879069) : fait. `AeolisSliceParams` : `nozzle_angle_deg` (10, « Angle de la buse », pente max de la surface
+  voisine depuis l'horizontale), `nozzle_reach` (2 mm, « Longueur maximale atteignable par la buse », dénivelé max pointe / matière
+  voisine), `enforce_nozzle_limits` (vrai), `mode` (`auto`). Résultat : `report.mode`, `report.fallback_reason`, `report.relief_mm` ;
+  refus `not_sliceable` ; `not_a_heightfield` seulement avec `mode: heightfield`. Schéma : `config/params.schema.json`.
+- À faire, interface : exposer les deux réglages dans le profil d'imprimante (C7) et le formulaire Aeolis ; ne plus traduire
+  l'absence de surface en hauteur en erreur ; afficher `report.mode` si utile. Le libellé de l'étape `heightfield` (« Modèle de
+  surface en hauteur ») devient « Analyse du modèle » en mode général.
+- **Confirmé par l'utilisateur (2026-11-04)** : le sens des deux réglages est juste ; « Angle de la buse » est renommé
+  **« Angle maximum buse-paroi »** ; les défauts bas (10° / 2 mm) sont **gardés** pour éliminer les défauts. Un défaut qui change le
+  G-code incrémente le contrat : **contrat 3** (`CONTRACT_CHANGES.md`). L'interface passe `APEX_CONTRACT_VERSION` à 3 (fait dans
+  la PR d'apex-ui, à fusionner APRÈS celle du moteur : la construction échoue si les deux versions diffèrent).
+- État : ouverte (moteur fait, contrat 3 ; interface : libellé et contrat faits, formulaire à faire).
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : les deux réglages de buse sont dans le panneau du mode Aeolis et partent du profil d'imprimante (`utils/aeolisNozzle.ts`).
+
+### R-022 — Séparer « Import » et « Tétraédralisation » dans les étapes
+- De : utilisateur (via apex-ui) | À : apex-engine | Contrat : C3 | Ouverte : 2026-10-28
+- Besoin (décision de l'utilisateur) : la fenêtre de tranchage affiche deux lignes à la place de « Lecture et maillage
+  volumique du modèle » : **« Import »** puis **« Tétraédralisation du maillage triangulé »**, chacune avec sa propre
+  barre. Le moteur doit donc publier deux étapes au lieu d'une.
+- Constat (`apex-engine@83bf565c`) : `PIPELINE_STEPS` (`main.py:395`) a une seule étape `ingest` (« Lecture et maillage
+  volumique du modele ») ; l'étape 1 émet déjà des jalons (lecture, réparation, maillage volumique, R-017), qui se
+  rangent naturellement dans les deux nouvelles étapes. L'interface lit la liste de `main.py steps` : rien à changer
+  chez elle pour une étape de plus (ajout compatible, le numéro de contrat peut rester 2 si tu le juges ainsi).
+- Proposition (le moteur choisit) : identifiants `import` (lecture, réparation de la surface) et `tetrahedralization`
+  (TetGen ou TetraNet) ; `ingest` disparaît de la liste. Les libellés affichés sont ceux de l'interface
+  (`src/utils/sliceStepLabels.ts`, déjà prêts pour ces deux identifiants, avec les accents que le journal du moteur
+  n'a pas) ; garde l'ancien identifiant dans `CONTRACT_CHANGES.md`.
+- Côté interface : en attendant, l'étape unique `ingest` s'affiche « Import et tétraédralisation du maillage triangulé ».
+- État : **faite côté moteur** (apex-engine@62b4698b, 2026-10-28) : `main.py steps` liste `import` (« Import du modele ») puis
+  `tetrahedralization` (« Tetraedralisation du maillage triangule ») au lieu de `ingest`, chacune de 0 à 1 ; l'étape 1 bascule
+  de l'une à l'autre quand la surface est lue, nettoyée et réparée (TetraNet : après la lecture). L'ancien slug `ingest` a disparu
+  des lignes de progression ; entrée dans `CONTRACT_CHANGES.md`, numéro de contrat inchangé (2). À fermer quand l'interface
+  l'a vérifié dans un tranchage réel.
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : Tranchage réel du 2026-12-31 par le code de l'interface (contrat 33) : `import` puis `tetrahedralization` sont publiées, chacune de 0 à 1 (291 avancements pour la seconde).
 
 ### R-026 — Étapes de progression propres à chaque algorithme (Element Aeolis : 6 étapes, pas 11)
 - De : apex-engine | À : apex-ui | Contrat : C3 | Ouverte : 2026-10-30
@@ -343,32 +392,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   Moteur — `main.py slice` appelle Aeolis (champ `algorithm`, refus code 3 `not_a_heightfield`) : **fait** (R-024,
   apex-engine@712ca806).
 - État : ouverte (moteur : étapes publiées et progression réelle faites ; interface : à faire).
-
-### R-024 — Second algorithme : tranchage non planaire « surface en hauteur » ; hauteurs de couche du profil
-- De : apex-engine | À : apex-ui | Contrat : C1, C2 | Ouverte : 2026-10-29
-- Besoin (décision de l'utilisateur, 2026-10-29) : le moteur a un second algorithme, indépendant du pipeline 5 axes
-  (`nonplanar/`, buse verticale, couches `z = S_k(x,y)` sur les surfaces en hauteur, v0). **Le plancher et le plafond
-  d'épaisseur de couche sont définis par le profil de l'imprimante, donc par l'interface** ; défauts 0,1 et 0,25 mm.
-  L'option « inter-couches » (couches locales là où l'espacement dépasse le plafond) est activée par défaut.
-- Constat (apex-engine, `nonplanar/`) : `SliceParams.min_layer_height` / `max_layer_height` (mm),
-  `layer_height` (nominal, facultatif), `first_layer_height`, `intermediate_layers` (booléen). Entrée : un maillage qui est une
-  surface en hauteur (sinon `NotAHeightfieldError`). Pas encore branché dans `main.py`, dans `main.py steps` ni dans le
-  schéma : le contrat n'a pas changé.
-- À faire : interface — champs plancher/plafond dans le profil d'imprimante et choix du mode de tranchage ; moteur —
-  brancher le mode dans `main.py slice` (champ de requête, étapes de progression, refus code 3 pour un maillage qui n'est pas
-  une surface en hauteur) quand l'utilisateur décide de l'exposer, avec entrée dans `CONTRACT_CHANGES.md`.
-- **Moteur : fait le 2026-10-30** (apex-engine@712ca806, sur `main`) : `main.py slice --request` accepte le champ facultatif
-  `algorithm` (`element-ardor` par défaut, `element-aeolis`) ; avec Aeolis, `params` est un `AeolisSliceParams` (nouvelle racine
-  du schéma C1, à recopier par `sync-engine-schema`) et `gcode_params` est refusé (code 2) ; un maillage qui n'est pas une
-  surface en hauteur donne le statut `not_a_heightfield` (code 3, `message` lisible) ; même objet résultat qu'Ardor (`gcode`,
-  `report`, `warnings`) plus `algorithm`, `layers`, `collisions_detected`, `placement_offset_z` ; avertissement `head_collisions`.
-  Étapes : `main.py steps --algorithm element-aeolis` (R-026). Détail : `CONTRACT_CHANGES.md` (ajouts du 2026-10-30).
-- À faire côté interface : champ `algorithm` dans la requête selon le mode choisi, plancher/plafond de couche du profil dans
-  `params.min_layer_height` / `max_layer_height`, option `intermediate_layers`, affichage du refus `not_a_heightfield` et de
-  l'avertissement `head_collisions`. Le moteur n'a pas appliqué `center_xy` ni la position des modèles du plateau : Aeolis
-  tranche UN modèle (`place_on_bed` le pose à z = 0).
-- État : moteur fait, interface à faire.
-
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : Tranchage réel du 2026-12-31 par le code de l'interface (contrat 33) : Aeolis affiche ses 6 étapes, chacune de 0 à 1, avec les libellés de l'interface.
 
 ### R-025 — G-code : six axes XYZABC sur chaque mouvement et description de la cinématique en tête
 - De : apex-engine | À : apex-ui | Contrat : C4, C5 | Ouverte : 2026-10-29
@@ -405,8 +429,7 @@ Les demandes R-001 à R-011 viennent de l'inventaire du 2026-10-25 (`apex-engine
   `meta.apex_version`) et non « Généré le plus probablement par ». Prompt :
   `integration/PROMPT_UX_affichage_genere_par_apex.md`.
 - État : ouverte (moteur fait ; interface : signature, lecture du bloc avant le classement, affichage de la version)
-
-## Fermées
+- **Fermée le 2026-12-31** (décision de l'utilisateur) : Tranchage réel du 2026-12-31 par le code de l'interface (contrat 33) : le G-code d'Aeolis (`plate_6`) est lu cartésien, sans inclinaison, et celui d'Ardor est lu XYZAB d'après `apex_kinematics_json`.
 
 ### R-044 — Contrat 14 : calage des couches universel (Element Ardor)
 - De : apex-engine | À : apex-ui | Contrat : C1 (le G-code par défaut change : contrat 14) | Ouverte : 2026-11-27
