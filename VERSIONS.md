@@ -7,7 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
-- `alpha-0.2.4.6.1.1.0.676` — 2027-01-01 — apex-engine — Builds : échange sur l'apprentissage du C++ ; aucun code changé, contrat 33 inchangé. Demande : « J'apprends avec lui en même temps d'ailleurs ». **Niveau monté : Builds** (675 → 676), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
+- `alpha-0.2.4.6.1.1.0.677` — 2027-01-01 — apex-engine — Builds : échange sur l'apprentissage du C++ ; aucun code changé, contrat 33 inchangé. Demande : « J'apprends avec lui en même temps d'ailleurs ». **Niveau monté : Builds** (676 → 677), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.676` — 2027-01-01 — apex-engine — Builds : échange sur l'envie de contribuer un jour à Apex ; aucun code changé, contrat 33 inchangé. Demande : un message sur le fait de toucher à Apex un jour. **Niveau monté : Builds** (675 → 676), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.675` — 2027-01-01 — apex-engine — Builds : suite de l'échange sur l'exercice des cactus ; aucun code changé, contrat 33 inchangé. Demande : « Hé hé » (capture d'une discussion). **Niveau monté : Builds** (674 → 675), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.674` — 2027-01-01 — apex-engine — Builds : reformulation plus simple d'un message d'exercice ; aucun code changé, contrat 33 inchangé. Demande : « Il n'a pas compris ce petit message ». **Niveau monté : Builds** (673 → 674), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
