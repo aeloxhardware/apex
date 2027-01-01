@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.6.1.1.0.679` — 2027-01-01 — apex-engine — Builds : suite de l'exercice des cactus ; aucun code changé, contrat 33 inchangé. Demande : « "un tableau" qu'il a répondu ». **Niveau monté : Builds** (678 → 679), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.678` — 2027-01-01 — apex-engine — Builds : avis sur une idée de classe pour l'exercice des cactus ; aucun code changé, contrat 33 inchangé. Demande : « Ah, voici ce qu'il a dit » (capture d'une notification). **Niveau monté : Builds** (677 → 678), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.677` — 2027-01-01 — apex-engine — Builds : échange sur l'apprentissage du C++ ; aucun code changé, contrat 33 inchangé. Demande : « J'apprends avec lui en même temps d'ailleurs ». **Niveau monté : Builds** (676 → 677), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.676` — 2027-01-01 — apex-engine — Builds : échange sur l'envie de contribuer un jour à Apex ; aucun code changé, contrat 33 inchangé. Demande : un message sur le fait de toucher à Apex un jour. **Niveau monté : Builds** (675 → 676), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
