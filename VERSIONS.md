@@ -7,6 +7,7 @@ Format et règles : [`integration/RULES.md`](integration/RULES.md), §9.
 Une ligne par version, la plus récente en haut :
 `<version> — <date> — <dépôt> @ <commit> — <ce qui change>`
 
+- `alpha-0.2.4.6.1.1.0.674` — 2027-01-01 — apex-engine — Builds : reformulation plus simple d'un message d'exercice ; aucun code changé, contrat 33 inchangé. Demande : « Il n'a pas compris ce petit message ». **Niveau monté : Builds** (673 → 674), niveau par défaut. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.673` — 2027-01-01 — apex-engine — Builds : propositions d'exercices pour débuter ; aucun code changé, contrat 33 inchangé. Demande : « Que lui proposer pour commencer ? ». **Niveau monté : Builds** (672 → 673), niveau par défaut d'une question. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.672` — 2027-01-01 — apex-engine — Builds : réponse sur une aide future au projet ; aucun code changé, contrat 33 inchangé. Demande : « Quand il sera adulte, pourra-t-il probablement m'aider? ». **Niveau monté : Builds** (671 → 672), niveau par défaut d'une question. **Pas plus haut** : rien corrigé ni ajouté.
 - `alpha-0.2.4.6.1.1.0.671` — 2027-01-01 — apex-engine — Builds : estimation du niveau montré par une démo externe face aux compétences d'un développeur d'Apex ; aucun code changé, contrat 33 inchangé. Demande : « Quel pourcentage des capacités d'un développeur APEX ? ». **Niveau monté : Builds** (670 → 671), niveau par défaut d'une question. **Pas plus haut** : rien corrigé ni ajouté.
